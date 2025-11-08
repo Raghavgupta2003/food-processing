@@ -1,0 +1,231 @@
+{% extends 'food_app/base.html' %}
+
+{% block title %}Help & Documentation - Food Processing System{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="fas fa-question-circle me-2"></i>Help & Documentation</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="list-group" id="help-tabs" role="tablist">
+                            <a class="list-group-item list-group-item-action active" data-bs-toggle="list" href="#getting-started">
+                                Getting Started
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#workflow">
+                                Processing Workflow
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#quality">
+                                Quality Prediction
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#admin">
+                                Admin Guide
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#staff">
+                                Staff Guide
+                            </a>
+                            <a class="list-group-item list-group-item-action" data-bs-toggle="list" href="#troubleshooting">
+                                Troubleshooting
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-md-9">
+                        <div class="tab-content">
+                            <!-- Getting Started -->
+                            <div class="tab-pane fade show active" id="getting-started">
+                                <h5>Getting Started with Food Processing System</h5>
+                                <p>Welcome to the Food Processing Management System! This guide will help you get started with using our platform effectively.</p>
+                                
+                                <h6>User Registration</h6>
+                                <p>To get started, you need to create an account:</p>
+                                <ol>
+                                    <li>Click on the "Register" button in the navigation bar</li>
+                                    <li>Fill in your details including username, email, and password</li>
+                                    <li>Select your user type (Admin or Processing Staff)</li>
+                                    <li>Complete the registration form and submit</li>
+                                </ol>
+                                
+                                <h6>Login Process</h6>
+                                <p>After registration, you can log in using your credentials:</p>
+                                <ul>
+                                    <li>Go to the login page</li>
+                                    <li>Enter your username and password</li>
+                                    <li>Click "Login" to access your dashboard</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Processing Workflow -->
+                            <div class="tab-pane fade" id="workflow">
+                                <h5>Food Processing Workflow</h5>
+                                <p>Our system manages food items through a 5-stage processing workflow:</p>
+                                
+                                <div class="row text-center mb-4">
+                                    <div class="col">
+                                        <div class="card border-danger">
+                                            <div class="card-body">
+                                                <h6>1. Raw</h6>
+                                                <p>Initial stage where raw materials are received</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="card border-warning">
+                                            <div class="card-body">
+                                                <h6>2. Cleaned</h6>
+                                                <p>Materials are cleaned and prepared</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="card border-info">
+                                            <div class="card-body">
+                                                <h6>3. Processed</h6>
+                                                <p>Main processing and transformation</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="card border-primary">
+                                            <div class="card-body">
+                                                <h6>4. Packed</h6>
+                                                <p>Final packaging stage</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="card border-success">
+                                            <div class="card-body">
+                                                <h6>5. Dispatched</h6>
+                                                <p>Ready for distribution</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <h6>Updating Stages</h6>
+                                <p>Staff members can update processing stages:</p>
+                                <ol>
+                                    <li>Go to "Food Items" or "My Tasks"</li>
+                                    <li>Click "Update Stage" for the relevant item</li>
+                                    <li>Select the new stage from the dropdown</li>
+                                    <li>Confirm the update</li>
+                                </ol>
+                            </div>
+                            
+                            <!-- Quality Prediction -->
+                            <div class="tab-pane fade" id="quality">
+                                <h5>AI Quality Prediction System</h5>
+                                <p>Our AI-powered quality prediction helps ensure food safety and quality standards.</p>
+                                
+                                <h6>How It Works</h6>
+                                <p>The system analyzes:</p>
+                                <ul>
+                                    <li><strong>Temperature:</strong> Optimal range 2°C - 8°C</li>
+                                    <li><strong>Humidity:</strong> Optimal range 30% - 60%</li>
+                                    <li><strong>pH Level:</strong> Food-specific optimal ranges</li>
+                                </ul>
+                                
+                                <h6>Using Quality Prediction</h6>
+                                <ol>
+                                    <li>Navigate to the food item you want to check</li>
+                                    <li>Click "Quality Check" from the actions menu</li>
+                                    <li>Enter the current temperature and humidity readings</li>
+                                    <li>Optionally enter pH level if available</li>
+                                    <li>Click "Run Quality Prediction"</li>
+                                    <li>Review the AI prediction result</li>
+                                </ol>
+                                
+                                <div class="alert alert-warning">
+                                    <strong>Note:</strong> The quality prediction is based on environmental conditions and should be used as a guide alongside traditional quality control methods.
+                                </div>
+                            </div>
+                            
+                            <!-- Admin Guide -->
+                            <div class="tab-pane fade" id="admin">
+                                <h5>Administrator Guide</h5>
+                                <p>As an administrator, you have full access to manage the system.</p>
+                                
+                                <h6>Key Responsibilities</h6>
+                                <ul>
+                                    <li>Create and manage food items</li>
+                                    <li>Assign staff to food batches</li>
+                                    <li>Monitor overall system performance</li>
+                                    <li>Manage user accounts</li>
+                                    <li>Generate reports and analytics</li>
+                                </ul>
+                                
+                                <h6>Creating Food Items</h6>
+                                <ol>
+                                    <li>Go to "Food Items" from the sidebar</li>
+                                    <li>Click "Add New Food Item"</li>
+                                    <li>Fill in all required details:
+                                        <ul>
+                                            <li>Batch ID (unique identifier)</li>
+                                            <li>Food name and category</li>
+                                            <li>Quantity and dates</li>
+                                            <li>Assigned staff member</li>
+                                        </ul>
+                                    </li>
+                                    <li>Save the item</li>
+                                </ol>
+                            </div>
+                            
+                            <!-- Staff Guide -->
+                            <div class="tab-pane fade" id="staff">
+                                <h5>Staff Member Guide</h5>
+                                <p>As a processing staff member, your focus is on managing assigned tasks and updating processing stages.</p>
+                                
+                                <h6>Daily Tasks</h6>
+                                <ul>
+                                    <li>Check "My Tasks" for assigned food items</li>
+                                    <li>Update processing stages as work progresses</li>
+                                    <li>Perform quality checks when required</li>
+                                    <li>Monitor dashboard for overall progress</li>
+                                </ul>
+                                
+                                <h6>Managing Tasks</h6>
+                                <p>From the "My Tasks" page, you can:</p>
+                                <ul>
+                                    <li>View all items assigned to you</li>
+                                    <li>See current processing stage and progress</li>
+                                    <li>Update stages using the action buttons</li>
+                                    <li>Perform quality predictions</li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Troubleshooting -->
+                            <div class="tab-pane fade" id="troubleshooting">
+                                <h5>Troubleshooting Common Issues</h5>
+                                
+                                <h6>Login Problems</h6>
+                                <p><strong>Issue:</strong> Can't log in<br>
+                                <strong>Solution:</strong> Check your username and password. Use the "Forgot Password" feature if needed.</p>
+                                
+                                <h6>Missing Food Items</h6>
+                                <p><strong>Issue:</strong> Can't see expected food items<br>
+                                <strong>Solution:</strong> Check filters on the food items page. Ensure you're assigned to the items if you're staff.</p>
+                                
+                                <h6>Stage Update Issues</h6>
+                                <p><strong>Issue:</strong> Can't update processing stage<br>
+                                <strong>Solution:</strong> Ensure you have staff permissions. Refresh the page and try again.</p>
+                                
+                                <h6>Quality Prediction Errors</h6>
+                                <p><strong>Issue:</strong> Quality prediction not working<br>
+                                <strong>Solution:</strong> Check that all required fields are filled. Ensure temperature and humidity values are within reasonable ranges.</p>
+                                
+                                <div class="alert alert-info">
+                                    <strong>Need More Help?</strong> If you're still experiencing issues, please contact our support team through the <a href="{% url 'contact_us' %}">Contact Us</a> page.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

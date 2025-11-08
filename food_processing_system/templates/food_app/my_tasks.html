@@ -1,0 +1,116 @@
+{% extends 'food_app/base.html' %}
+
+{% block title %}My Tasks - Food Processing System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">My Assigned Tasks</h1>
+</div>
+
+{% if tasks %}
+<div class="row">
+    {% for task in tasks %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <strong>{{ task.batch_id }}</strong>
+                <span class="badge 
+                    {% if task.processing_stage == 'raw' %}bg-danger
+                    {% elif task.processing_stage == 'cleaned' %}bg-warning
+                    {% elif task.processing_stage == 'processed' %}bg-info
+                    {% elif task.processing_stage == 'packed' %}bg-primary
+                    {% else %}bg-success{% endif %}">
+                    {{ task.get_processing_stage_display }}
+                </span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ task.name }}</h5>
+                <p class="card-text">
+                    <small class="text-muted">Category: {{ task.category.name }}</small><br>
+                    <small class="text-muted">Quantity: {{ task.quantity }} kg</small><br>
+                    <small class="text-muted">Production: {{ task.production_date }}</small>
+                </p>
+                
+                <!-- Progress Bar -->
+                <div class="mb-3">
+                    <small class="text-muted">Processing Progress</small>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar 
+                            {% if task.processing_stage == 'raw' %}bg-danger
+                            {% elif task.processing_stage == 'cleaned' %}bg-warning
+                            {% elif task.processing_stage == 'processed' %}bg-info
+                            {% elif task.processing_stage == 'packed' %}bg-primary
+                            {% else %}bg-success{% endif %}" 
+                            style="width: {{ task.get_stage_progress }}%">
+                        </div>
+                    </div>
+                    <small class="text-muted">{{ task.get_stage_progress }}% Complete</small>
+                </div>
+
+                <!-- Quality Status -->
+                <div class="mb-3">
+                    <small class="text-muted">Quality Status:</small>
+                    <span class="badge 
+                        {% if task.quality_status == 'pending' %}bg-warning
+                        {% elif task.quality_status == 'passed' %}bg-success
+                        {% else %}bg-danger{% endif %}">
+                        {{ task.get_quality_status_display }}
+                    </span>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent">
+                <div class="btn-group w-100">
+                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#stageModal{{ task.id }}">
+                        Update Stage
+                    </button>
+                    <a href="{% url 'quality_prediction' task.id %}" class="btn btn-outline-warning btn-sm">
+                        Quality Check
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stage Update Modal -->
+    <div class="modal fade" id="stageModal{{ task.id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Processing Stage</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form method="post" action="{% url 'update_processing_stage' task.id %}">
+                    {% csrf_token %}
+                    <div class="modal-body">
+                        <p><strong>Item:</strong> {{ task.name }} ({{ task.batch_id }})</p>
+                        <p><strong>Current Stage:</strong> {{ task.get_processing_stage_display }}</p>
+                        <div class="mb-3">
+                            <label for="stageSelect{{ task.id }}" class="form-label">New Stage:</label>
+                            <select name="processing_stage" id="stageSelect{{ task.id }}" class="form-select" required>
+                                <option value="raw" {% if task.processing_stage == 'raw' %}selected{% endif %}>Raw</option>
+                                <option value="cleaned" {% if task.processing_stage == 'cleaned' %}selected{% endif %}>Cleaned</option>
+                                <option value="processed" {% if task.processing_stage == 'processed' %}selected{% endif %}>Processed</option>
+                                <option value="packed" {% if task.processing_stage == 'packed' %}selected{% endif %}>Packed</option>
+                                <option value="dispatched" {% if task.processing_stage == 'dispatched' %}selected{% endif %}>Dispatched</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Stage</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5">
+    <i class="fas fa-clipboard-list fa-4x text-muted mb-3"></i>
+    <h3 class="text-muted">No Tasks Assigned</h3>
+    <p class="text-muted">You don't have any food items assigned to you at the moment.</p>
+    <a href="{% url 'food_item_list' %}" class="btn btn-primary">View All Food Items</a>
+</div>
+{% endif %}
+{% endblock %}
